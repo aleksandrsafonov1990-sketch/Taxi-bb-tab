@@ -1,0 +1,192 @@
+#:kivy 2.0.0
+<MainScreen>:
+    name: 'main'
+    BoxLayout:
+        orientation: 'vertical'
+        padding: dp(20)
+        spacing: dp(20)
+        
+        Label:
+            text: 'Добро пожаловать в приложение такси!'
+            font_size: dp(20)
+            size_hint_y: None
+            height: dp(50)
+        
+        Button:
+            text: 'Войти как водитель'
+            size_hint_y: None
+            height: dp(50)
+            on_press: app.root.current = 'driver_auth'
+        
+        Button:
+            text: 'Войти как пассажир'
+            size_hint_y: None
+            height: dp(50)
+            on_press: app.root.current = 'passenger_auth'
+
+<DriverAuthScreen>:
+    name: 'driver_auth'
+    BoxLayout:
+        orientation: 'vertical'
+        padding: dp(20)
+        spacing: dp(10)
+        
+        Label:
+            text: 'Авторизация водителя'
+            font_size: dp(20)
+            size_hint_y: None
+            height: dp(50)
+        
+        TextInput:
+            id: driver_phone
+            hint_text: 'Введите номер телефона'
+            multiline: False
+            size_hint_y: None
+            height: dp(50)
+        
+        TextInput:
+            id: driver_password
+            hint_text: 'Введите пароль'
+            multiline: False
+            password: True
+            size_hint_y: None
+            height: dp(50)
+        
+        Button:
+            text: 'Войти'
+            size_hint_y: None
+            height: dp(50)
+            on_press: 
+                root.login(driver_phone.text, driver_password.text)
+                app.root.current = 'driver_main' if root.login(driver_phone.text, driver_password.text) else None
+        
+        Button:
+            text: 'Регистрация'
+            size_hint_y: None
+            height: dp(50)
+            on_press: app.root.current = 'driver_register'
+        
+        Button:
+            text: 'Назад'
+            size_hint_y: None
+            height: dp(50)
+            on_press: app.root.current = 'main'
+
+<PassengerAuthScreen>:
+    name: 'passenger_auth'
+    BoxLayout:
+        orientation: 'vertical'
+        padding: dp(20)
+        spacing: dp(10)
+        
+        Label:
+            text: 'Авторизация пассажира'
+            font_size: dp(20)
+            size_hint_y: None
+            height: dp(50)
+        
+        TextInput:
+            id: passenger_phone
+            hint_text: 'Введите номер телефона'
+            multiline: False
+            size_hint_y: None
+            height: dp(50)
+        
+        TextInput:
+            id: passenger_password
+            hint_text: 'Введите пароль'
+            multiline: False
+            password: True
+            size_hint_y: None
+            height: dp(50)
+        
+        Button:
+            text: 'Войти'
+            size_hint_y: None
+            height: dp(50)
+            on_press: 
+                root.login(passenger_phone.text, passenger_password.text)
+                app.root.current = 'passenger_main' if root.login(passenger_phone.text, passenger_password.text) else None
+        
+        Button:
+            text: 'Регистрация'
+            size_hint_y: None
+            height: dp(50)
+            on_press: app.root.current = 'passenger_register'
+        
+        Button:
+            text: 'Назад'
+            size_hint_y: None
+            height: dp(50)
+            on_press: app.root.current = 'main'
+
+<DriverMainScreen>:
+    name: 'driver_main'
+    BoxLayout:
+        orientation: 'vertical'
+        padding: dp(20)
+        spacing: dp(20)
+        
+        Label:
+            id: balance_label
+            text: 'Баланс: 0 руб.'
+            font_size: dp(18)
+            size_hint_y: None
+            height: dp(40)
+        
+        Label:
+            text: 'Привет, водитель!'
+            font_size: dp(20)
+            size_hint_y: None
+            height: dp(50)
+        
+        Button:
+            text: 'Прием заказов'
+            size_hint_y: None
+            height: dp(50)
+        
+        Button:
+            text: 'Профиль'
+            size_hint_y: None
+            height: dp(50)
+        
+        Button:
+            text: 'Выход'
+            size_hint_y: None
+            height: dp(50)
+            on_press: 
+                app.controller.current_user = None
+                app.controller.user_type = None
+                app.root.current = 'main'
+
+<PassengerMainScreen>:
+    name: 'passenger_main'
+    BoxLayout:
+        orientation: 'vertical'
+        padding: dp(20)
+        spacing: dp(20)
+        
+        Label:
+            text: 'Привет, пассажир!'
+            font_size: dp(20)
+            size_hint_y: None
+            height: dp(50)
+        
+        Button:
+            text: 'Вызвать такси'
+            size_hint_y: None
+            height: dp(50)
+        
+        Button:
+            text: 'Профиль'
+            size_hint_y: None
+            height: dp(50)
+        
+        Button:
+            text: 'Выход'
+            size_hint_y: None
+            height: dp(50)
+            on_press: 
+                app.controller.current_user = None
+                app.controller.user_type = None
+                app.root.current = 'main'
